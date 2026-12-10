@@ -24,6 +24,30 @@
           "value": "该公式将变形 Camassa–Holm Lax 矩阵的每个转移迹写成命题 5.1 中 Hamilton 量的多项式。通用系数给出第 5.3 节组织各阶时间演化所需的展开项。"
         }
       },
+      "review": {
+        "boundary_cases": "The proof obligation is restricted to m>0 and excludes the common pole. It includes m=1, N=0, equal positions, gamma=±2 away from the pole and zero values of Lambda. The natural partition condition guarantees positive parts.",
+        "correspondence": {
+          "conclusion": "There exists one rational coefficient family equal to the specified explicit universal formula, satisfying all three prescribed values and the expansion for every admissible choice of the data.",
+          "correspondence": "The order of the existential and universal quantifiers fixes parameter independence. Multiset partitions correspond uniquely to the nonincreasing positive sequences in (5.20), and the part count and monomial retain every term and power.",
+          "definitions": "Equations (2.1)–(2.3), (5.1), (5.4) and Proposition 5.1 (5.17) fix the matrices, transfer trace, spectral functions and Hamiltonians. The partition and multiplicity definitions encode the sums in (5.20) and the explicit coefficient formula.",
+          "hypotheses": "Natural matrix size, real positions, complex factorized weights and complex parameters are quantified universally, with positive exponent m and nonzero common spectral denominator. The nonnegative momentum specialization recovers the source matrix entries.",
+          "reviewer": "site-review-M06Z-XuAc87E0nyJkpnz1UuzTCnAueAkeC1EKR-TGEw",
+          "scope": "The explicit factorized formulation generalizes the positive-size nondegenerate physical model. The original conjecture and its coefficient question are covered, while the separate Lenard identities (5.27) and further research directions have their own coordinates.",
+          "source_statement": "The original question is Conjecture 5.2 and the request after (5.21) in §5.3, PDF p. 15 of arXiv:2512.11066v3, repeated as the desire for a proof in §6, PDF p. 18."
+        },
+        "dependencies": "The frozen target imports Mathlib and defines the relevant matrices, spectral functions, Hamiltonians and partition formula locally. The known resolution is the fixed source theorem result, whose claim and dependencies were compared textually to the same target.",
+        "domains": "N and m are natural numbers, w is a complex function on Fin N, q is a real function on Fin N, and nu, gamma and z are complex. The coefficients lie in the rationals and the matrix traces in the complex numbers.",
+        "evidence": {
+          "audit_sha256": "1e84b8714219ccafba4bff5e3953598ccdf555d77ce8d77e35a5045e3c1c191d",
+          "owner_pull_request": 1,
+          "proposal_sha256": "b6274eca8134c2526a94566d7eded5037a352ee8faa6f9ec553fd927df6c3981"
+        },
+        "nonvacuity": "One-peakon data with unit weight, real position zero, gamma=0 and z=2 satisfy the hypotheses and yield a nonzero transfer trace at m=1. The prescribed values constrain the rational family even when matrix traces vanish.",
+        "preparer": "site-publication-528e15c8962890ddb7c435016bf8a741255f2bcf",
+        "reviewer": "site-review-M06Z-XuAc87E0nyJkpnz1UuzTCnAueAkeC1EKR-TGEw",
+        "source_sha256": "412a36febf898d6ae85e3c25405ceec86eeb7c29e268993f99039c085b88844d",
+        "target_digest": "cb3b4c4aef967ce6e223e613925651d198a546f7a8d66c303174d8da1524a1e1"
+      },
       "source": {
         "authors": [
           "J. Avan",
@@ -36,7 +60,7 @@
         "revision": "528e15c8962890ddb7c435016bf8a741255f2bcf",
         "sha256": "412a36febf898d6ae85e3c25405ceec86eeb7c29e268993f99039c085b88844d"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "cb3b4c4aef967ce6e223e613925651d198a546f7a8d66c303174d8da1524a1e1"
     }
   }
