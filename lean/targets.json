@@ -9,5 +9,35 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-042423-F51D-CamassaHolmPeakonTransferExpansion",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Prove Conjecture 5.2 and determine all its expansion coefficients. There is a rational coefficient family $a_j(k_1,\\ldots,k_j)$, indexed by partitions $k_1\\ge\\cdots\\ge k_j>0$ of positive integers $m=k_1+\\cdots+k_j$, independent of the matrix size and all peakon and spectral parameters, such that for every $m\\ge1$ and every choice of the data in the assumptions,\n$$\n\\tau_m(z):=\\operatorname{tr}(L(z)^m)\n=\\sum_{j=1}^{m}\\Lambda(z)^j\n\\sum_{\\substack{k_1\\ge\\cdots\\ge k_j>0\\\\k_1+\\cdots+k_j=m}}\na_j(k_1,\\ldots,k_j)\\prod_{i=1}^{j}h^{(k_i)}.\n$$\nSpecifically, the coefficients can be chosen as\n$$\na_j(k_1,\\ldots,k_j)=\\frac{m(j-1)!}{\\left(\\prod_{i=1}^{j} k_i\\right)\\left(\\prod_{r\\in\\{k_1,\\ldots,k_j\\}} e_r!\\right)},\n\\qquad e_r=\\#\\{i:k_i=r\\},\n$$\nwhere the second product is over distinct part sizes. They satisfy the prescribed values\n$$\na_1(m)=1,\\qquad a_m(1,\\ldots,1)=1,\\qquad\na_{j+1}(m-j,\\underbrace{1,\\ldots,1}_{j})=\\frac{m}{m-j}\\quad(0\\le j<m-1).\n$$",
+          "title": "Avan–Frappat–Ragoucy Conjecture 5.2 on the Camassa–Holm peakon transfer expansion",
+          "value": "The formula expresses every transfer trace of the deformed Camassa–Holm Lax matrix as a polynomial in the Hamiltonians of Proposition 5.1. Universal coefficients supply the terms needed to organize the hierarchy of time evolutions in §5.3."
+        },
+        "zh": {
+          "statement": "证明猜想 5.2，并确定展开式的全部系数。存在一族有理数系数 $a_j(k_1,\\ldots,k_j)$，以正整数 $m=k_1+\\cdots+k_j$ 的分拆 $k_1\\ge\\cdots\\ge k_j>0$ 为指标，与矩阵阶数及所有峰子参数、谱参数无关，使得对每个 $m\\ge1$ 及假设中任意一组数据，均有\n$$\n\\tau_m(z):=\\operatorname{tr}(L(z)^m)\n=\\sum_{j=1}^{m}\\Lambda(z)^j\n\\sum_{\\substack{k_1\\ge\\cdots\\ge k_j>0\\\\k_1+\\cdots+k_j=m}}\na_j(k_1,\\ldots,k_j)\\prod_{i=1}^{j}h^{(k_i)}.\n$$\n具体地，证明系数可以选为\n$$\na_j(k_1,\\ldots,k_j)=\\frac{m(j-1)!}{\\left(\\prod_{i=1}^{j} k_i\\right)\\left(\\prod_{r\\in\\{k_1,\\ldots,k_j\\}} e_r!\\right)},\n\\qquad e_r=\\#\\{i:k_i=r\\},\n$$\n其中第二个乘积遍历各不相同的部件大小。这些系数满足原文指定的取值\n$$\na_1(m)=1,\\qquad a_m(1,\\ldots,1)=1,\\qquad\na_{j+1}(m-j,\\underbrace{1,\\ldots,1}_{j})=\\frac{m}{m-j}\\quad(0\\le j<m-1).\n$$",
+          "title": "Avan–Frappat–Ragoucy 猜想 5.2：Camassa–Holm 峰子转移矩阵展开",
+          "value": "该公式将变形 Camassa–Holm Lax 矩阵的每个转移迹写成命题 5.1 中 Hamilton 量的多项式。通用系数给出第 5.3 节组织各阶时间演化所需的展开项。"
+        }
+      },
+      "source": {
+        "authors": [
+          "J. Avan",
+          "L. Frappat",
+          "E. Ragoucy"
+        ],
+        "locator": "arXiv:2512.11066v3, §5.3, Conjecture 5.2, equations (5.20)–(5.21), PDF p. 15. The undetermined coefficients are requested in the sentence immediately following (5.21).",
+        "path": "README.md",
+        "prior_credit": "Avan, Frappat and Ragoucy derive the degree-one Hamiltonian formula in Proposition 5.1, propose Conjecture 5.2 and the coefficient values (5.21), and give examples through m=7. The fixed TrureTuring declaration result establishes the full conjecture, with the remaining coefficients supplied by an explicit universal rational formula.",
+        "revision": "528e15c8962890ddb7c435016bf8a741255f2bcf",
+        "sha256": "412a36febf898d6ae85e3c25405ceec86eeb7c29e268993f99039c085b88844d"
+      },
+      "state": "preparing",
+      "target_digest": "cb3b4c4aef967ce6e223e613925651d198a546f7a8d66c303174d8da1524a1e1"
+    }
+  }
 }
