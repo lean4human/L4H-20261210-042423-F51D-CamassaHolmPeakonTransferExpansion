@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "N=0 is allowed, repeated positions are admitted, and gamma=±2 is allowed whenever the spectral denominator is nonzero.",
+      "clause": "domains-and-spectral-pole",
+      "conclusion": "A single coefficient family will satisfy the expansion on the entire specified domain, which includes the source parameter specialization.",
+      "definitions": "Fin N indexes both matrix axes and the weight and position functions. The weight field is complex and the position field is real.",
+      "dependencies": "Mathlib supplies finite indices, real and complex fields, and matrix trace and rational division used in the target definitions.",
+      "hypotheses": "The only restrictions on the universally quantified data are positive m and 2*z+gamma unequal to zero, as the frozen assumptions specify.",
+      "nonvacuity": "For example N=1, w=1, q=0, nu=1, gamma=0 and z=2 satisfy the hypotheses, so admissible positive-size matrices exist.",
+      "quantifiers": "The expansion quantifies every natural N and positive m, every pair of finite weight and position functions, and all three complex parameters.",
+      "scope_and_credit": "The real position and nonnegative momentum specialization reproduces the source (2.1)–(2.3). The complex and zero-dimensional extension is explicit in the frozen assumptions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "When q_i=q_j the phase and A entry vanish, and the zero sign gives zero S. The cosh term remains defined at zero.",
+      "clause": "source-matrices",
+      "conclusion": "These three matrix definitions have exactly the displayed entries, including their signs and the phase factor of one half.",
+      "definitions": "The phase is nu times the real difference divided by two. A and T use the same product w_i*w_j with sinh and cosh. S multiplies A by the real sign coerced to complex.",
+      "dependencies": "Matrix.of, Complex.sinh, Complex.cosh and SignType.sign from Mathlib implement the entry formulas directly.",
+      "hypotheses": "Positions range over real numbers and their order is unrestricted. The sign is consequently well-defined even for coincident positions.",
+      "nonvacuity": "For N=1 and w_1=1, the diagonal T entry is one, so the matrix definitions include data yielding a nonzero matrix.",
+      "quantifiers": "Every entry is defined for arbitrary i,j in Fin N, with universally chosen q, w and nu as in the expansion.",
+      "scope_and_credit": "Equations (2.1)–(2.3) are due to the source authors. The factorization w_i*w_j agrees with sqrt(p_i*p_j) for nonnegative p and extends the algebraic identity to complex w.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "No assumption on Lambda being nonzero occurs. At z=1 or z=-1 the formula still applies when the denominator is nonzero.",
+      "clause": "spectral-lax-matrix",
+      "conclusion": "The target implements the three-term Lax matrix and transfer trace in (5.1), (5.4) and the decomposition preceding (5.18).",
+      "definitions": "Lambda is (z^2-1)/(2z+gamma), xi is (z^2+gamma*z+1)/(2z+gamma), L is S plus Lambda times T plus xi times A. Tau is the unnormalized trace of L to the natural power m.",
+      "dependencies": "Scalar multiplication of matrices and ordinary Matrix.trace and matrix powers in Mathlib give the intended algebraic operations.",
+      "hypotheses": "The expansion explicitly assumes 2*z+gamma is nonzero, so the two rational expressions are evaluated away from their common pole.",
+      "nonvacuity": "At gamma=0 and z=2 the common denominator is four and Lambda is 3/4, so the spectral constraint permits nonzero Lambda.",
+      "quantifiers": "The spectral functions accept every complex gamma and z, and L and tau also accept every finite size and position and weight data.",
+      "scope_and_credit": "The Lax matrix and spectral functions are source definitions, with the nondegenerate restriction relaxed only for the stated algebraic identity.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k=1 the exponent is zero and the matrix power is the identity. A zero index lies outside the displayed Hamiltonian obligations.",
+      "clause": "hamiltonian-definition",
+      "conclusion": "The frozen formula reproduces the Hamiltonian of Proposition 5.1 (5.17), including the order of the two factors and the trace.",
+      "definitions": "The scalar k coerces to complex and multiplies the trace of (T + gamma/2 times A) multiplied by the (k-1)-st power of S+A.",
+      "dependencies": "The previously defined T, A and S, complex scalar multiplication, natural matrix power and Matrix.trace suffice to define h.",
+      "hypotheses": "The formula requires k positive in the mathematical problem. Nat.Partition parts are positive, so subtraction k-1 represents the intended exponent.",
+      "nonvacuity": "For one peakon with w=1, A=S=0 and T=[1], the formula yields h^(1)=1, so nonzero Hamiltonians occur.",
+      "quantifiers": "The definition is a function of the natural index k for each choice of matrix data and deformation parameter. Expansion uses only positive partition parts.",
+      "scope_and_credit": "Proposition 5.1 and (5.19) already establish this degree-one formula in the paper. The new question uses this Hamiltonian as input.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For m=1 the partition has a single part and for all m>0 the empty partition is excluded. No upper bound m≤N is imposed. Empty matrices give zero traces and Hamiltonians.",
+      "clause": "universal-family-and-expansion",
+      "conclusion": "The sum over all partitions has Lambda raised to the number of parts, the coefficient a coerced to complex, and the product of the h values. This is precisely the nested sum in (5.20).",
+      "definitions": "Nat.Partition m represents the unordered multiset of positive summands with total m. Its nonincreasing ordering is unique. The monomial is the product of h over all repeated parts.",
+      "dependencies": "The coefficient family, tau, Lambda, h and partMonomial definitions and the Mathlib finite type of natural partitions furnish the summation and its factors.",
+      "hypotheses": "The expansion assumes m>0 and excludes the pole. The universal a depends on m and partition alone, independent of matrix data and spectral or deformation parameters.",
+      "nonvacuity": "For m=1 the singleton partition exists, and the one-peakon nonzero data give a nonzero trace at Lambda≠0, so the equality is substantive.",
+      "quantifiers": "The existential a is outside all quantifiers over N, m, w, q, nu, gamma and z. It is a dependent function assigning rational values to every natural partition index.",
+      "scope_and_credit": "Conjecture 5.2 is the original open conjecture. The universal coefficient reading follows the archive issue #16323 and supplies a uniform solution covering every original matrix size.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Singletons and all-one partitions are covered. The function also assigns a harmless value at m=0 via natural subtraction and rational division, without an expansion obligation there.",
+      "clause": "explicit-rational-coefficients",
+      "conclusion": "The expression is exactly m*(j-1)! divided by the product of parts and the product of factorials of multiplicities. The target requires a=universalCoeff.",
+      "definitions": "The part count is j, the product of all parts is the first denominator factor, and toFinset enumerates distinct sizes r with count r equal to e_r.",
+      "dependencies": "Nat.Partition, Multiset.card, Multiset.prod, Multiset.count, toFinset and Nat.factorial give the formula entirely in rational arithmetic.",
+      "hypotheses": "For positive m all parts are positive and their number is at least one. The product of their sizes and multiplicity factorials is nonzero.",
+      "nonvacuity": "For the partition of four into 2+2 the expression is 4/(2*2*2!)=1/2, agreeing with the nontrivial repeated-part coefficient in (C.1).",
+      "quantifiers": "Every m and partition is assigned a rational coefficient by universalCoeff, and the existential family equality requires that assignment on the whole domain.",
+      "scope_and_credit": "The source asks to determine the other coefficients after (5.21) and gives finite examples. The formula is supplied by the fixed TrureTuring theorem and the target asserts existence with this explicit family.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m=1 the first two conditions agree and the third has no admissible j. At j=0 the third gives the singleton value one and is consistent with the first.",
+      "clause": "prescribed-coefficient-values",
+      "conclusion": "The conjunction requires precisely a_1(m)=1, a_m(1,...,1)=1, and a_(j+1)(m-j,1,...,1)=m/(m-j), including the stated range of j.",
+      "definitions": "A singleton multiset {m} represents one part, replicate m 1 represents m ones, and (m-j) prepended to j ones represents the third specified partition.",
+      "dependencies": "The three clauses use multiset singleton, replication and cons, natural subtraction and rational division. The target conjunction requires all three simultaneously.",
+      "hypotheses": "The first two conditions assume m>0. For the third, j<m-1 in natural numbers ensures m≥2 and m-j≥2, so the distinguished part is positive and distinct from one.",
+      "nonvacuity": "For m=3 and j=1 the partition (2,1) satisfies the third hypothesis and demands 3/2, a genuine rational coefficient constraint.",
+      "quantifiers": "The first two conditions quantify every positive m and its partitions. The third quantifies every natural m and j and partition satisfying j<m-1.",
+      "scope_and_credit": "The values and j range are the assertions immediately before and within (5.21). The universal formula and fixed result answer all of them in the same positive proof direction.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "All positive m are included, and m=0 has no source trace obligation. The stronger zero-dimensional and complex-domain cases are explicitly described.",
+      "clause": "complete-positive-obligation",
+      "conclusion": "A proof of wishpool_target_prop settles both the asserted expansion and the paper’s coefficient-determination request in the positive direction.",
+      "definitions": "The proposition conjoins equality to universalCoeff, satisfaction of prescribedValues, and satisfaction of expansion. Each is defined in the same frozen file.",
+      "dependencies": "The entire proposition depends on the frozen Mathlib-based definitions. The fixed upstream claim has the same definition bodies after identifier and computability-modifier normalization.",
+      "hypotheses": "The original model is obtained from the explicit factorized extension by choosing nonnegative momenta and nondegenerate parameters away from the pole.",
+      "nonvacuity": "The proposition imposes fixed coefficient values as well as a trace identity, with admissible one-dimensional nonzero examples, so it is neither vacuous nor merely a definition.",
+      "quantifiers": "The target asserts existence of one rational coefficient family with a fixed explicit value and universally valid identities over the entire specified data domain.",
+      "scope_and_credit": "Avan, Frappat and Ragoucy propose the conjecture and TrureTuring supplies the explicit formal answer. Lenard duality and the separate Hamiltonian-expression request have distinct source coordinates.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "b6274eca8134c2526a94566d7eded5037a352ee8faa6f9ec553fd927df6c3981",
+  "repository": "lean4human/L4H-20261210-042423-F51D-CamassaHolmPeakonTransferExpansion",
+  "reviewer_operation": "site-review-M06Z-XuAc87E0nyJkpnz1UuzTCnAueAkeC1EKR-TGEw",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The exact frozen README statement, assumptions and source paragraph were read against the paper at (2.1)–(2.3), (2.8), (5.1), (5.4), (5.17), (5.20)–(5.21), the sentence requesting other coefficients and §6. Each definition, domain, positive exponent, spectral pole restriction, universal rational partition family, coefficient formula, all three prescribed values and complete partition expansion is anchored to the frozen Target.lean. The factorized extension is explicit and includes the original case. The paper provides finite examples and the degree-one Hamiltonian but requests the general proof and coefficients. The fixed upstream claim has the identical mathematical bodies after normalizing local identifiers and noncomputability markers. The independent Lenard duality and further Hamiltonian question are treated at their actual source coordinates. All eight clauses match the frozen bytes and have substantive clause-level arguments.",
+  "source_digest": "412a36febf898d6ae85e3c25405ceec86eeb7c29e268993f99039c085b88844d",
+  "target_id": "proposition"
+}
